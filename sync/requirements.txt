@@ -1,0 +1,6 @@
+pyodbc>=5.1
+PyMySQL>=1.1
+requests>=2.32
+python-dotenv>=1.0
+pytest>=8.0
+python-tds>=1.16    # fallback เมื่อโหลด pyodbc ไม่ได้

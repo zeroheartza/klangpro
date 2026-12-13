@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* dark mode สลับด้วย class .dark บน <html> (light / dark / auto) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+
+  /* navy อุตสาหกรรม */
+  --color-brand-50: #f0f5fa;
+  --color-brand-100: #dce7f2;
+  --color-brand-200: #bfd2e7;
+  --color-brand-300: #93b4d6;
+  --color-brand-400: #608fc0;
+  --color-brand-500: #3f71a8;
+  --color-brand-600: #2f598d;
+  --color-brand-700: #284873;
+  --color-brand-800: #253e60;
+  --color-brand-900: #1f3350;
+  --color-brand-950: #142136;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-slate-800 antialiased dark:bg-brand-950 dark:text-slate-200;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amber-500;
+  }
+}
+
+/* Tailwind v4: class ที่จะ @apply ต่อได้ต้องประกาศด้วย @utility */
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-amber-500 text-brand-950 hover:bg-amber-400;
+}
+@utility btn-dark {
+  @apply btn bg-brand-900 text-white hover:bg-brand-800 dark:bg-brand-700 dark:hover:bg-brand-600;
+}
+@utility btn-outline {
+  @apply btn border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-700 dark:border-brand-700 dark:text-slate-200 dark:hover:border-brand-400 dark:hover:text-white;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-brand-800 dark:bg-brand-900;
+}
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none dark:border-brand-700 dark:bg-brand-950 dark:text-slate-100;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-amber-600 uppercase dark:text-amber-400;
+}

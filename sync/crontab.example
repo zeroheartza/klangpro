@@ -1,0 +1,11 @@
+# crontab -e  (Linux server)
+# ┌ นาที ┬ ชั่วโมง ┬ วัน ┬ เดือน ┬ วันในสัปดาห์
+#
+# Sync สินค้าและออเดอร์จาก SAP ทุก 15 นาที (flock กันรันซ้อนถ้ารอบก่อนยังไม่จบ)
+*/15 * * * * cd /opt/klangpro/sync && flock -n /tmp/sap_sync.lock .venv/bin/python sync_sap.py --job all >> logs/cron.log 2>&1
+
+# Full sync ทุกคืนตีสอง (เก็บตกข้อมูลที่ incremental พลาด)
+0 2 * * * cd /opt/klangpro/sync && flock /tmp/sap_sync.lock .venv/bin/python sync_sap.py --job all --full >> logs/cron.log 2>&1
+
+# Laravel Task Scheduler (บรรทัดเดียว ที่เหลือกำหนดใน routes/console.php)
+* * * * * cd /var/www/klangpro/backend && php artisan schedule:run >> /dev/null 2>&1

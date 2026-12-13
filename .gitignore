@@ -1,0 +1,19 @@
+.env
+sync/.venv/
+sync/logs/
+sync/__pycache__/
+sync/.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# ไฟล์ติดตั้ง SQL Server Express (ใหญ่ ~325 MB ไม่ต้องเก็บใน repo)
+sync/SQLEXPR_x64_ENU/
+
+# โน้ตส่วนตัว
+tech-stack-interview-prep.md
+
+# build / cache
+*.tsbuildinfo
+*.log
+*.bak
+*.bak-*
