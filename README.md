@@ -24,6 +24,18 @@
                                     SAP Business One (SQL Server)  ◀── เขียนผ่าน Service Layer
 ```
 
+## ภาพหน้าจอ
+
+![หน้าแรก](docs/screenshots/home.png)
+
+| หน้าแรก (โหมดมืด) | รายการสินค้า |
+|---|---|
+| ![หน้าแรกโหมดมืด](docs/screenshots/home-dark.png) | ![รายการสินค้า](docs/screenshots/products.png) |
+| **รายละเอียดสินค้า** | **หลังบ้าน: ภาพรวม + สถานะ sync จาก SAP** |
+| ![รายละเอียดสินค้า](docs/screenshots/product-detail.png) | ![หลังบ้าน ภาพรวม](docs/screenshots/admin-dashboard.png) |
+| **หลังบ้าน: จัดการสินค้า** | |
+| ![หลังบ้าน จัดการสินค้า](docs/screenshots/admin-products.png) | |
+
 ## ฟีเจอร์
 
 **หน้าเว็บสาธารณะ**
